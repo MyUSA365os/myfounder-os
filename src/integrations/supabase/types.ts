@@ -24,6 +24,7 @@ export type Database = {
           id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
@@ -84,6 +85,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -139,24 +141,25 @@ export type Database = {
         Row: {
           generated_at: string
           id: string
-          model_breakdown: Json
-          recommendations: Json
+          model_breakdown: NonNullable<Json>
+          recommendations: NonNullable<Json>
           token_cost_usd: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           generated_at?: string
           id?: string
-          model_breakdown?: Json
-          recommendations?: Json
+          model_breakdown?: NonNullable<Json>
+          recommendations?: NonNullable<Json>
           token_cost_usd?: number
           workspace_id: string
         }
         Update: {
           generated_at?: string
           id?: string
-          model_breakdown?: Json
-          recommendations?: Json
+          model_breakdown?: NonNullable<Json>
+          recommendations?: NonNullable<Json>
           token_cost_usd?: number
           workspace_id?: string
         }
@@ -177,6 +180,7 @@ export type Database = {
           name: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -210,6 +214,7 @@ export type Database = {
           vertical: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -249,6 +254,7 @@ export type Database = {
           sort_order: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -283,6 +289,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_cents?: number
           id?: string
@@ -307,6 +314,139 @@ export type Database = {
           },
         ]
       }
+      media_pr_audit: {
+        Row: {
+          action: string
+          actor_id: string
+          id: number
+          occurred_at: string
+          record_id: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          id?: never
+          occurred_at?: string
+          record_id?: string | null
+          workspace_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          id?: never
+          occurred_at?: string
+          record_id?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_pr_audit_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "media_pr_records"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "media_pr_audit_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_pr_records: {
+        Row: {
+          campaign: string
+          company: string
+          created_at: string
+          id: string
+          kind: string
+          occurred_on: string
+          quantity: number | null
+          source_ref: string | null
+          stage: string
+          title: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign: string
+          company: string
+          created_at?: string
+          id?: string
+          kind: string
+          occurred_on?: string
+          quantity?: number | null
+          source_ref?: string | null
+          stage?: string
+          title: string
+          workspace_id?: string
+        }
+        Update: {
+          campaign?: string
+          company?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          occurred_on?: string
+          quantity?: number | null
+          source_ref?: string | null
+          stage?: string
+          title?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_pr_records_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_pr_reviews: {
+        Row: {
+          approved_by: string | null
+          completed_at: string | null
+          id: string
+          report: string | null
+          requested_at: string
+          requested_by: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_by?: string | null
+          completed_at?: string | null
+          id: string
+          report?: string | null
+          requested_at?: string
+          requested_by: string
+          workspace_id: string
+        }
+        Update: {
+          approved_by?: string | null
+          completed_at?: string | null
+          id?: string
+          report?: string | null
+          requested_at?: string
+          requested_by?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_pr_reviews_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       offer_tiers: {
         Row: {
           active_count: number
@@ -319,6 +459,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           active_count?: number
           conv_rate_pct?: number | null
@@ -362,6 +503,7 @@ export type Database = {
           status: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -400,6 +542,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -427,6 +570,7 @@ export type Database = {
           occurred_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           created_at?: string
@@ -468,6 +612,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           delta_pct?: number
           id?: string
@@ -513,6 +658,7 @@ export type Database = {
           snapshot_date: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           aov_delta_pct?: number
           avg_order_value_cents?: number
@@ -559,6 +705,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -580,12 +727,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      my_workspace_id: { Args: never; Returns: string }
+      my_workspace_id: { Args: Record<PropertyKey, never>; Returns: string }
       provision_user_workspace: {
         Args: { user_id: string; workspace_name: string }
         Returns: string
       }
-      signup_allowed: { Args: never; Returns: boolean }
+      signup_allowed: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
