@@ -10,3 +10,4 @@
 - Email audit events are database-generated, immutable to application users, and contain only identifiers, actor, timestamp and fixed action codes.
 - Email administration queries run from the authenticated UI, not public loaders, and query keys include user and workspace IDs to prevent cached tenant data from crossing sessions.
 - Keep Drizzle's blank schema placeholder and migration tooling because the managed migration runner requires them; do not add ORM models.
+- Signed Sage status is verified only in a founder-authorized server function against a pinned public key and strict schema; the browser accepts the report only from the window it opened at the pinned origin, and the report is never logged or stored, so a forged or replayed report cannot display numbers.

@@ -1,4 +1,5 @@
 # Agent Workspace V0
+- [x] Add founder-only signed Sage status card with server-side signature, freshness and schema checks; negative tests pass; real signed report not yet exercised in this draft.
 - [x] Update static release checklist and verified Agency Settings link; readers unchanged, 60 focused tests and focused lint passed, automatic preview build passed, isolated desktop/mobile layout and keyboard-link checks passed without production requests.
 - [x] Add owner-click Main prospect review with safe projection and no automatic requests.
 - [x] Verify research authorization, nulls, QA exclusions, suppression and transport: 31 new tests (60 focused tests total), focused lint and automatic preview compilation passed; signed-out redirect and isolated desktop/mobile keyboard click states passed without production calls.

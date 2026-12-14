@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WorkspaceEvidenceView } from "@/components/workspace-evidence";
+import { SageReceiptCard } from "@/components/sage-receipt";
 import { SageResearchPilot } from "@/components/sage-research-pilot";
 import { SageAssignmentView } from "@/components/sage-assignment";
 import {
@@ -227,6 +228,7 @@ export function AgentWorkspace() {
       </section>
 
       <WorkspaceEvidenceView />
+      <SageReceiptCard />
       <SageAssignmentView />
       <SageResearchPilot />
 
