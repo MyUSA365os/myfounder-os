@@ -61,7 +61,7 @@ function LoginPage() {
 
   // Continue to the requested page after normal sign-in.
   if (session) {
-    navigate({ to: redirect ?? "/revenue" });
+    navigate({ to: redirect ?? "/command-center" });
     return null;
   }
 
@@ -88,7 +88,7 @@ function LoginPage() {
       } else {
         await signInWithEmail(email, password);
       }
-      navigate({ to: redirect ?? "/revenue" });
+      navigate({ to: redirect ?? "/command-center" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {

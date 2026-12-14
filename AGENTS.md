@@ -11,3 +11,6 @@
 - Email administration queries run from the authenticated UI, not public loaders, and query keys include user and workspace IDs to prevent cached tenant data from crossing sessions.
 - Keep Drizzle's blank schema placeholder and migration tooling because the managed migration runner requires them; do not add ORM models.
 - Signed Sage status is verified only in a founder-authorized server function against a pinned public key and strict schema; the browser accepts the report only from the window it opened at the pinned origin, and the report is never logged or stored, so a forged or replayed report cannot display numbers.
+- uGotLeads is the CRM, contact and conversation truth; Founder HQ's Command Center holds only portfolio, priority, revenue, roadblock, verification and daily execution records and links out by reference, so the two never drift.
+- Command Center tables are workspace-scoped by one authenticated policy through a private-schema, empty-search-path helper, with project links keyed on workspace plus project so records cannot cross tenants.
+- Evidence for verified or revenue-producing work and the remote-only delivery modes are database constraints, so no client can bypass them; ranking and totals stay in pure tested functions with no generated revenue.

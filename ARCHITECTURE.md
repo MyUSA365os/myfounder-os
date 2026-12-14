@@ -4,6 +4,21 @@ Read this before adding features. Captures the decisions made, not just the stru
 
 ---
 
+## 0. Source of truth and the Revenue Command Center
+
+- **uGotLeads is the CRM, contact and conversation truth.** Founder HQ does not store or edit contacts or messages. A command record references an outside record only by `source_system`, `external_ref` and `reference_url`.
+- **Founder HQ is the cross-business portfolio, priority, revenue, roadblock, verification and daily execution layer.** `/command-center` is the default signed-in view.
+
+Tables (migration `drizzle/migrations/0002_revenue_command_center.sql`): `business_projects`, `command_items`, `roadblocks`, `command_templates`. Each is workspace-scoped with one `TO authenticated` policy using `private.current_workspace_id()` (SECURITY DEFINER, empty `search_path`, execute granted to `authenticated` only; the `private` schema is not exposed through the Data API). Records attach to a project through a composite `(workspace_id, project_id)` key, so a record can never point at another workspace's project.
+
+Rules enforced in the database, not just the UI:
+- `delivery_mode` is `async`, `virtual`, `phone` or `webinar`. There is no in-person value.
+- `verified_live` and `revenue_producing` require a non-empty `verification_note` and a `verified_at` time.
+
+Summary cards, daily execution ranking, project comparison and slugs are pure functions in `src/lib/command-center.ts` (tests alongside). The page reads and writes through the browser client under RLS in `src/hooks/useCommandCenter.ts`; no revenue figure is ever generated, only entered.
+
+---
+
 ## 1. Data isolation model — workspace-per-user
 
 Every founder gets exactly **one workspace**, auto-created on signup. All operational data (revenue, partners, leads, etc.) is scoped to `workspace_id`.

@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Internal operating system for MyUSA founders and partners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "twitter:title", content: "Founder Revenue OS" },
       { name: "twitter:description", content: "Internal operating system for MyUSA founders and partners." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b3a3c1a2-0d88-4c5a-bb2e-cad1feb1ddda" },

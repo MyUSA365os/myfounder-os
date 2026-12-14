@@ -137,6 +137,238 @@ export type Database = {
           },
         ]
       }
+      business_projects: {
+        Row: {
+          color: string | null
+          created_at: string
+          current_mrr_cents: number
+          current_one_time_revenue_cents: number
+          description: string | null
+          human_owner: string | null
+          id: string
+          name: string
+          primary_ai_agent: string | null
+          priority: number
+          project_type: string
+          revenue_goal_cents: number | null
+          revenue_model: string | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+          website_url: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color?: string | null
+          created_at?: string
+          current_mrr_cents?: number
+          current_one_time_revenue_cents?: number
+          description?: string | null
+          human_owner?: string | null
+          id?: string
+          name: string
+          primary_ai_agent?: string | null
+          priority?: number
+          project_type?: string
+          revenue_goal_cents?: number | null
+          revenue_model?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          website_url?: string | null
+          workspace_id?: string
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          current_mrr_cents?: number
+          current_one_time_revenue_cents?: number
+          description?: string | null
+          human_owner?: string | null
+          id?: string
+          name?: string
+          primary_ai_agent?: string | null
+          priority?: number
+          project_type?: string
+          revenue_goal_cents?: number | null
+          revenue_model?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          website_url?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_projects_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      command_items: {
+        Row: {
+          ai_agent: string | null
+          approval_required: boolean
+          approval_status: string
+          blocked_reason: string | null
+          blocker_category: string | null
+          created_at: string
+          delivery_mode: string
+          due_date: string | null
+          external_ref: string | null
+          human_owner: string | null
+          id: string
+          item_type: string
+          next_action: string | null
+          one_time_revenue_cents: number
+          priority: number
+          probability_pct: number
+          project_id: string | null
+          recurring_revenue_cents: number
+          reference_url: string | null
+          revenue_potential_cents: number
+          revenue_type: string
+          source_system: string | null
+          status: string
+          summary: string | null
+          title: string
+          updated_at: string
+          verification_note: string | null
+          verified_at: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_agent?: string | null
+          approval_required?: boolean
+          approval_status?: string
+          blocked_reason?: string | null
+          blocker_category?: string | null
+          created_at?: string
+          delivery_mode?: string
+          due_date?: string | null
+          external_ref?: string | null
+          human_owner?: string | null
+          id?: string
+          item_type: string
+          next_action?: string | null
+          one_time_revenue_cents?: number
+          priority?: number
+          probability_pct?: number
+          project_id?: string | null
+          recurring_revenue_cents?: number
+          reference_url?: string | null
+          revenue_potential_cents?: number
+          revenue_type?: string
+          source_system?: string | null
+          status?: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+          verification_note?: string | null
+          verified_at?: string | null
+          workspace_id?: string
+        }
+        Update: {
+          ai_agent?: string | null
+          approval_required?: boolean
+          approval_status?: string
+          blocked_reason?: string | null
+          blocker_category?: string | null
+          created_at?: string
+          delivery_mode?: string
+          due_date?: string | null
+          external_ref?: string | null
+          human_owner?: string | null
+          id?: string
+          item_type?: string
+          next_action?: string | null
+          one_time_revenue_cents?: number
+          priority?: number
+          probability_pct?: number
+          project_id?: string | null
+          recurring_revenue_cents?: number
+          reference_url?: string | null
+          revenue_potential_cents?: number
+          revenue_type?: string
+          source_system?: string | null
+          status?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+          verification_note?: string | null
+          verified_at?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "command_items_project_fkey"
+            columns: ["workspace_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["workspace_id", "id"]
+          },
+          {
+            foreignKeyName: "command_items_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      command_templates: {
+        Row: {
+          checklist: NonNullable<Json>
+          created_at: string
+          default_fields: NonNullable<Json>
+          description: string | null
+          id: string
+          name: string
+          template_type: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checklist?: NonNullable<Json>
+          created_at?: string
+          default_fields?: NonNullable<Json>
+          description?: string | null
+          id?: string
+          name: string
+          template_type: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Update: {
+          checklist?: NonNullable<Json>
+          created_at?: string
+          default_fields?: NonNullable<Json>
+          description?: string | null
+          id?: string
+          name?: string
+          template_type?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "command_templates_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dreaming_reports: {
         Row: {
           generated_at: string
@@ -690,6 +922,94 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "revenue_snapshots_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roadblocks: {
+        Row: {
+          ai_agent: string | null
+          authority_required: string | null
+          category: string
+          created_at: string
+          details: string | null
+          evidence_note: string | null
+          evidence_url: string | null
+          human_owner: string | null
+          id: string
+          impact: string | null
+          next_action: string | null
+          permanent_fix: string | null
+          project_id: string | null
+          recurrence_prevention: string | null
+          resolved_at: string | null
+          severity: string
+          status: string
+          target_date: string | null
+          title: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_agent?: string | null
+          authority_required?: string | null
+          category: string
+          created_at?: string
+          details?: string | null
+          evidence_note?: string | null
+          evidence_url?: string | null
+          human_owner?: string | null
+          id?: string
+          impact?: string | null
+          next_action?: string | null
+          permanent_fix?: string | null
+          project_id?: string | null
+          recurrence_prevention?: string | null
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          target_date?: string | null
+          title: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Update: {
+          ai_agent?: string | null
+          authority_required?: string | null
+          category?: string
+          created_at?: string
+          details?: string | null
+          evidence_note?: string | null
+          evidence_url?: string | null
+          human_owner?: string | null
+          id?: string
+          impact?: string | null
+          next_action?: string | null
+          permanent_fix?: string | null
+          project_id?: string | null
+          recurrence_prevention?: string | null
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          target_date?: string | null
+          title?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadblocks_project_fkey"
+            columns: ["workspace_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["workspace_id", "id"]
+          },
+          {
+            foreignKeyName: "roadblocks_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"

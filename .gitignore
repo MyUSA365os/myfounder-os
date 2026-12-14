@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment files. The tracked .env holds only the publishable backend settings the build needs.
+.env.*
+!.env.example

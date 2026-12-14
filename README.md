@@ -1,8 +1,15 @@
-# Founder Revenue OS
+# Founder HQ — MyUSA AI 1st OS
 
-The MyUSA founder's command center — pulls revenue, partner, and outreach signal into one operating view, backed by Supabase with row-level isolation per workspace.
+The MyUSA founder's operating system. `/command-center` — the **MyUSA AI 1st OS Revenue Command Center** — is the default signed-in view: projects, priorities, revenue, roadblocks, verification and daily execution across every business, isolated per workspace by row-level security.
 
-This is an internal tool, not a customer-facing product. It runs on a fresh Supabase project (`lqgdiuovlutugreuzqkl`) kept fully separate from MyUSALocal.
+This is an internal, authenticated tool, not a customer-facing product. Its backend is kept fully separate from MyUSALocal.
+
+## Source of truth
+
+- **uGotLeads** remains the truth for CRM records, contacts and conversations. Founder HQ never copies or edits them; a command record may point at one through `source_system`, `external_ref` and `reference_url`.
+- **Founder HQ** is the cross-business layer for portfolio, priority, revenue, roadblocks, verification and daily execution.
+
+Operating rules shown in the Command Center: AI-first execution, minimal babysitting, separate project context, no in-person requirements (delivery is async, virtual, phone or webinar only), and work is marked verified live or revenue producing only when evidence is recorded — the database rejects it otherwise.
 
 ---
 
@@ -51,6 +58,7 @@ Then sign in at `/login` with the email + password you set in step 5.
 | Path | Status | Backed by |
 |------|--------|-----------|
 | `/login` | ✅ Live | Supabase auth |
+| `/command-center` | ✅ Live, editable (default view) | `business_projects`, `command_items`, `roadblocks`, `command_templates` |
 | `/revenue` | ✅ Live, real data | `revenue_lanes`, `offer_tiers`, `revenue_events`, `revenue_snapshots` |
 | `/outreach` | ✅ Live, real data | `leads` (campaigns table TBD) |
 | `/partners` | ✅ Live, real data | `partners` |

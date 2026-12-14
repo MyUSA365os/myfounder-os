@@ -1,3 +1,10 @@
+# Revenue Command Center
+- [x] Add projects, command records, roadblocks and templates storage with workspace isolation.
+- [x] Build /command-center with add/update flows, cards, five views and operating rules; make it the default view.
+- [x] Update navigation, brand, noindex metadata, README and architecture docs.
+- [x] Add focused tests for summary, daily ranking, project comparison and slugs.
+- Tracked `.env` left in place: it is the managed file holding only publishable backend settings the build reads; `.env.*` is now ignored.
+
 # Agent Workspace V0
 - [x] Add founder-only signed Sage status card with server-side signature, freshness and schema checks; negative tests pass; real signed report not yet exercised in this draft.
 - [x] Update static release checklist and verified Agency Settings link; readers unchanged, 60 focused tests and focused lint passed, automatic preview build passed, isolated desktop/mobile layout and keyboard-link checks passed without production requests.

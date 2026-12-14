@@ -15,6 +15,20 @@
       "when": 1794433252105,
       "tag": "0001_harden_email_configuration_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797290850256,
+      "tag": "0002_revenue_command_center",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797291226973,
+      "tag": "0003_command_center_revoke_signed_out_access",
+      "breakpoints": true
     }
   ]
 }

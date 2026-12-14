@@ -19,6 +19,7 @@ import { Route as InboundRouteImport } from './routes/inbound'
 import { Route as EmailConnectionsRouteImport } from './routes/email-connections'
 import { Route as ContentRouteImport } from './routes/content'
 import { Route as ComplianceRouteImport } from './routes/compliance'
+import { Route as CommandCenterRouteImport } from './routes/command-center'
 import { Route as AgentWorkspaceRouteImport } from './routes/agent-workspace'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -72,6 +73,11 @@ const ComplianceRoute = ComplianceRouteImport.update({
   path: '/compliance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommandCenterRoute = CommandCenterRouteImport.update({
+  id: '/command-center',
+  path: '/command-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgentWorkspaceRoute = AgentWorkspaceRouteImport.update({
   id: '/agent-workspace',
   path: '/agent-workspace',
@@ -86,6 +92,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agent-workspace': typeof AgentWorkspaceRoute
+  '/command-center': typeof CommandCenterRoute
   '/compliance': typeof ComplianceRoute
   '/content': typeof ContentRoute
   '/email-connections': typeof EmailConnectionsRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agent-workspace': typeof AgentWorkspaceRoute
+  '/command-center': typeof CommandCenterRoute
   '/compliance': typeof ComplianceRoute
   '/content': typeof ContentRoute
   '/email-connections': typeof EmailConnectionsRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agent-workspace': typeof AgentWorkspaceRoute
+  '/command-center': typeof CommandCenterRoute
   '/compliance': typeof ComplianceRoute
   '/content': typeof ContentRoute
   '/email-connections': typeof EmailConnectionsRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agent-workspace'
+    | '/command-center'
     | '/compliance'
     | '/content'
     | '/email-connections'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agent-workspace'
+    | '/command-center'
     | '/compliance'
     | '/content'
     | '/email-connections'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agent-workspace'
+    | '/command-center'
     | '/compliance'
     | '/content'
     | '/email-connections'
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgentWorkspaceRoute: typeof AgentWorkspaceRoute
+  CommandCenterRoute: typeof CommandCenterRoute
   ComplianceRoute: typeof ComplianceRoute
   ContentRoute: typeof ContentRoute
   EmailConnectionsRoute: typeof EmailConnectionsRoute
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/command-center': {
+      id: '/command-center'
+      path: '/command-center'
+      fullPath: '/command-center'
+      preLoaderRoute: typeof CommandCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/agent-workspace': {
       id: '/agent-workspace'
       path: '/agent-workspace'
@@ -278,6 +298,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgentWorkspaceRoute: AgentWorkspaceRoute,
+  CommandCenterRoute: CommandCenterRoute,
   ComplianceRoute: ComplianceRoute,
   ContentRoute: ContentRoute,
   EmailConnectionsRoute: EmailConnectionsRoute,

@@ -12,6 +12,7 @@ import {
   Mail,
   LogOut,
   Bot,
+  LayoutDashboard,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -19,6 +20,7 @@ import { useWorkspace } from "@/hooks/useWorkspace";
 import { Button } from "@/components/ui/button";
 
 const primary = [
+  { title: "Command Center", url: "/command-center", icon: LayoutDashboard },
   { title: "Revenue", url: "/revenue", icon: TrendingUp },
   { title: "Agent Workspace", url: "/agent-workspace", icon: Bot },
   { title: "Outreach", url: "/outreach", icon: Send },
@@ -76,8 +78,8 @@ export function AppSidebar() {
           <Activity className="h-4 w-4" />
         </div>
         <div className="leading-tight">
-          <div className="text-sm font-semibold tracking-tight">Founder OS</div>
-          <div className="text-[11px] text-sidebar-foreground/60">Revenue control plane</div>
+          <div className="text-sm font-semibold tracking-tight">AI 1st OS</div>
+          <div className="text-[11px] text-sidebar-foreground/60">Revenue command center</div>
         </div>
       </div>
 
