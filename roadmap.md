@@ -1,3 +1,10 @@
+# Least-privilege cleanup
+- [x] Remove signed-out table and sequence rights from every private table; trim signed-in rights to row access.
+- [x] Rewrite the four remaining elevated functions with an empty search path; no API role can call the trigger functions.
+- [x] Clear all eight performance notes (five per-row owner checks, three unindexed foreign keys).
+- Not exercised: creating a new invited account end to end, because it would add a real account to the live database.
+- Not published.
+
 # Database security findings
 - [x] Clear the four database security findings (workspace helper, sign-up check, Media & PR reviews) with one idempotent migration; linter reports no security issues.
 - [x] Move the sign-up check behind a fail-closed server function; invite-only sign-in unchanged.

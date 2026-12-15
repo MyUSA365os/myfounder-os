@@ -97,6 +97,7 @@ Before publishing:
 2. `bun test` passes.
 3. Type check and build pass.
 4. Any new table has row-level rules scoped to the signed-in owner's workspace and no signed-out access.
+   Signed-out rights are revoked in the same migration, and the database linter reports no findings.
 5. Work with legal, compliance, contract, privacy, security, financial or platform policy sensitivity
    has a release gate linked to its command record. A linked record cannot become verified live or
    revenue producing until every linked gate is approved and current, or waived, with evidence.

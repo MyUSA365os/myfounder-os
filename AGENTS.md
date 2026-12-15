@@ -19,3 +19,4 @@
 - Tests use the `bun test` runner (existing files use node:test, newer ones the vitest-compatible API); do not add another test runner.
 - No SECURITY DEFINER function in the exposed schema is executable by signed-out or signed-in callers: helpers that only need the caller's own rows run as invoker with an empty search_path, and checks that must read auth data are server-role only behind a fail-closed server function.
 - Media & PR reviews are owner-readable for their own workspace by policy, while creating and approving stay in the founder-authorized server function, so the approval flow cannot be bypassed from the browser.
+- Every migration that creates a public table or sequence revokes signed-out rights and grants signed-in callers row access only (no TRUNCATE, REFERENCES or TRIGGER), because platform default grants would otherwise reopen them; trigger functions get no execute grant and policies wrap caller lookups in a sub-select.
