@@ -43,6 +43,13 @@
       "when": 1797295372626,
       "tag": "0005_harden_security_definer_and_pr_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797295835675,
+      "tag": "0006_least_privilege_cleanup",
+      "breakpoints": true
     }
   ]
 }
