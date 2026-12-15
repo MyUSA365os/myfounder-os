@@ -7,16 +7,28 @@ export type BusinessProject = Tables<"business_projects">;
 export type CommandItem = Tables<"command_items">;
 export type Roadblock = Tables<"roadblocks">;
 export type CommandTemplate = Tables<"command_templates">;
-export type CommandRecordKind = "project" | "item" | "roadblock";
+export type ReleaseGate = Tables<"release_gates">;
+export type CommandRecordKind = "project" | "item" | "roadblock" | "gate";
 
 const TABLES = {
   project: "business_projects",
   item: "command_items",
   roadblock: "roadblocks",
+  gate: "release_gates",
 } as const;
 
-function fail(error: { message: string; code?: string }): never {
+function fail(error: { message: string; code?: string }, kind?: CommandRecordKind): never {
   if (error.code === "23505") throw new Error("That name is already in use in this workspace.");
+  if (error.message.includes("release gate is not cleared")) {
+    throw new Error(
+      "A linked release gate is not cleared. Work cannot be marked verified live or revenue producing until every linked release gate is approved and current, or waived.",
+    );
+  }
+  if (kind === "gate" && error.code === "23514") {
+    throw new Error(
+      "This gate could not be saved. Approved needs an authority name, evidence note and approval date; waived needs an authority name and evidence note; authority required needs the required authority type.",
+    );
+  }
   if (error.code === "23514" || error.message.includes("Evidence is required")) {
     throw new Error(
       "This could not be saved. Check that evidence is recorded before marking work verified live or revenue producing.",
@@ -38,7 +50,7 @@ export function useCommandCenter(workspaceId: string | undefined, userId: string
     queryKey,
     enabled: Boolean(workspaceId && userId),
     queryFn: async () => {
-      const [projects, items, roadblocks, templates] = await Promise.all([
+      const [projects, items, roadblocks, templates, gates] = await Promise.all([
         supabase
           .from("business_projects")
           .select("*")
@@ -66,14 +78,22 @@ export function useCommandCenter(workspaceId: string | undefined, userId: string
           .eq("workspace_id", workspaceId!)
           .order("name")
           .limit(100),
+        supabase
+          .from("release_gates")
+          .select("*")
+          .eq("workspace_id", workspaceId!)
+          .order("created_at", { ascending: false })
+          .limit(500),
       ]);
-      const error = projects.error ?? items.error ?? roadblocks.error ?? templates.error;
+      const error =
+        projects.error ?? items.error ?? roadblocks.error ?? templates.error ?? gates.error;
       if (error) throw new Error("Command Center data is unavailable.");
       return {
         projects: projects.data ?? [],
         items: items.data ?? [],
         roadblocks: roadblocks.data ?? [],
         templates: templates.data ?? [],
+        gates: gates.data ?? [],
       };
     },
   });
@@ -94,12 +114,12 @@ export function useCommandCenter(workspaceId: string | undefined, userId: string
           .update(input.values as never)
           .eq("id", input.id)
           .eq("workspace_id", workspaceId);
-        if (error) fail(error);
+        if (error) fail(error, input.kind);
       } else {
         const { error } = await supabase
           .from(table)
           .insert({ ...input.values, workspace_id: workspaceId } as never);
-        if (error) fail(error);
+        if (error) fail(error, input.kind);
       }
     },
     onSuccess: refresh,

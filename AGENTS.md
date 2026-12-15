@@ -14,3 +14,6 @@
 - uGotLeads is the CRM, contact and conversation truth; Founder HQ's Command Center holds only portfolio, priority, revenue, roadblock, verification and daily execution records and links out by reference, so the two never drift.
 - Command Center tables are workspace-scoped by one authenticated policy through a private-schema, empty-search-path helper, with project links keyed on workspace plus project so records cannot cross tenants.
 - Evidence for verified or revenue-producing work and the remote-only delivery modes are database constraints, so no client can bypass them; ranking and totals stay in pure tested functions with no generated revenue.
+- Release gates block verified live and revenue producing in a database trigger and constraints, only for gates linked to that command record, so ordinary work is never held and no client can bypass a gate; AI output on a gate is preparation, never the deciding authority.
+- The live database, the legacy ref ban and the public-settings allowlist are pinned in scripts/production-guards.ts, which runs in every build, in the tests and via `bun run guard`; change the pinned values only together with docs/production-source-of-truth.md.
+- Tests use the `bun test` runner (existing files use node:test, newer ones the vitest-compatible API); do not add another test runner.

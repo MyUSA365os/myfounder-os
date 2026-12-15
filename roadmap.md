@@ -1,3 +1,10 @@
+# Permanent release gates and production guards
+- [x] Add workspace-private release gates with database enforcement on verified live and revenue producing.
+- [x] Add the Release Gates view, quick starts, Daily Execution and Operating Health signals.
+- [x] Add the live-database and public-settings guards (build, tests, on demand) and the source-of-truth document.
+- [x] Validate: full tests, type check, lint, build, rolled-back database rule and isolation checks, desktop and mobile checks.
+- Not published: the live site still serves the previous version until the next publish.
+
 # Revenue Command Center
 - [x] Add projects, command records, roadblocks and templates storage with workspace isolation.
 - [x] Build /command-center with add/update flows, cards, five views and operating rules; make it the default view.

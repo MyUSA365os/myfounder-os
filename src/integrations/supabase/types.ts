@@ -791,6 +791,107 @@ export type Database = {
         }
         Relationships: []
       }
+      release_gates: {
+        Row: {
+          ai_agent: string | null
+          ai_assessment: string | null
+          approved_at: string | null
+          authority_name: string | null
+          category: string
+          command_item_id: string | null
+          created_at: string
+          decision_summary: string | null
+          evidence_note: string | null
+          evidence_url: string | null
+          expires_at: string | null
+          human_owner: string | null
+          id: string
+          issue_summary: string
+          jurisdiction: string | null
+          project_id: string | null
+          recommended_next_step: string | null
+          required_authority_type: string | null
+          review_due_at: string | null
+          risk_level: string
+          status: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_agent?: string | null
+          ai_assessment?: string | null
+          approved_at?: string | null
+          authority_name?: string | null
+          category: string
+          command_item_id?: string | null
+          created_at?: string
+          decision_summary?: string | null
+          evidence_note?: string | null
+          evidence_url?: string | null
+          expires_at?: string | null
+          human_owner?: string | null
+          id?: string
+          issue_summary: string
+          jurisdiction?: string | null
+          project_id?: string | null
+          recommended_next_step?: string | null
+          required_authority_type?: string | null
+          review_due_at?: string | null
+          risk_level?: string
+          status?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Update: {
+          ai_agent?: string | null
+          ai_assessment?: string | null
+          approved_at?: string | null
+          authority_name?: string | null
+          category?: string
+          command_item_id?: string | null
+          created_at?: string
+          decision_summary?: string | null
+          evidence_note?: string | null
+          evidence_url?: string | null
+          expires_at?: string | null
+          human_owner?: string | null
+          id?: string
+          issue_summary?: string
+          jurisdiction?: string | null
+          project_id?: string | null
+          recommended_next_step?: string | null
+          required_authority_type?: string | null
+          review_due_at?: string | null
+          risk_level?: string
+          status?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "release_gates_command_item_fkey"
+            columns: ["workspace_id", "command_item_id"]
+            isOneToOne: false
+            referencedRelation: "command_items"
+            referencedColumns: ["workspace_id", "id"]
+          },
+          {
+            foreignKeyName: "release_gates_project_fkey"
+            columns: ["workspace_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "business_projects"
+            referencedColumns: ["workspace_id", "id"]
+          },
+          {
+            foreignKeyName: "release_gates_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       revenue_events: {
         Row: {
           amount_cents: number

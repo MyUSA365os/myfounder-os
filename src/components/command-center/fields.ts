@@ -12,6 +12,7 @@ import {
   SEVERITIES,
   label,
 } from "@/lib/command-center";
+import { GATE_CATEGORIES, GATE_RISK_LEVELS, GATE_STATUSES } from "@/lib/release-gates";
 import type { FieldDef, FormValues } from "./record-dialog";
 
 const options = (values: readonly string[]) =>
@@ -165,3 +166,72 @@ function projectField(projects: readonly { id: string; name: string }[]): FieldD
     ],
   };
 }
+
+export function gateFields(
+  projects: readonly { id: string; name: string }[],
+  items: readonly { id: string; title: string }[],
+): FieldDef[] {
+  return [
+    {
+      name: "issue_summary",
+      label: "Issue",
+      kind: "text",
+      required: true,
+      maxLength: 300,
+      wide: true,
+      hint: "What must be cleared before release.",
+    },
+    { name: "category", label: "Category", kind: "select", options: options(GATE_CATEGORIES) },
+    { name: "risk_level", label: "Risk level", kind: "select", options: options(GATE_RISK_LEVELS) },
+    { name: "status", label: "Gate status", kind: "select", options: options(GATE_STATUSES) },
+    projectField(projects),
+    {
+      name: "command_item_id",
+      label: "Linked command record",
+      kind: "select",
+      options: [
+        { value: "", label: "No command record" },
+        ...items.map((i) => ({ value: i.id, label: i.title })),
+      ],
+      hint: "A linked record cannot become verified live or revenue producing until this gate is cleared.",
+    },
+    { name: "jurisdiction", label: "Jurisdiction", kind: "text" },
+    {
+      name: "ai_assessment",
+      label: "AI assessment",
+      kind: "textarea",
+      hint: "Prepared by an AI agent. It is preparation, not legal advice or a final decision.",
+    },
+    { name: "recommended_next_step", label: "Recommended next step", kind: "textarea" },
+    {
+      name: "required_authority_type",
+      label: "Required authority type",
+      kind: "text",
+      hint: "For example licensed attorney, CPA or platform support. Needed for Authority required.",
+    },
+    {
+      name: "authority_name",
+      label: "Authority name",
+      kind: "text",
+      hint: "Who decided. Needed for Approved and Waived.",
+    },
+    { name: "human_owner", label: "Human owner", kind: "text" },
+    { name: "ai_agent", label: "AI agent", kind: "text" },
+    { name: "decision_summary", label: "Decision summary", kind: "textarea" },
+    { name: "evidence_url", label: "Evidence link", kind: "url" },
+    {
+      name: "evidence_note",
+      label: "Evidence note",
+      kind: "textarea",
+      hint: "Needed for Approved and Waived. Say what was decided and where the proof is.",
+    },
+    { name: "approved_at", label: "Approved on", kind: "date" },
+    { name: "expires_at", label: "Expires on", kind: "date" },
+    { name: "review_due_at", label: "Review due", kind: "date" },
+  ];
+}
+export const gateDefaults: FormValues = {
+  category: "legal",
+  risk_level: "medium",
+  status: "assessing",
+};

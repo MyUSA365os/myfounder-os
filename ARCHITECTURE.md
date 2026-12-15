@@ -19,6 +19,24 @@ Summary cards, daily execution ranking, project comparison and slugs are pure fu
 
 ---
 
+### Release gates
+
+`release_gates` holds legal, compliance, contract, privacy, security, financial and platform policy
+checks, each optionally linked to a project and a command record. A command record cannot become
+`verified_live` or `revenue_producing` while a gate linked to it is assessing, authority required,
+rejected, expired, or approved but past its expiry date. The rule lives in the
+`private.command_items_before_write` trigger next to the evidence rule, and the status requirements
+(approved, waived, authority required) are table constraints. Records with no linked gate are never
+held. AI classifies, prepares and recommends; the required authority stored on the gate decides.
+
+### Production database and public settings
+
+The live database is `soaynthebdhayrsqfggs`. The legacy copy is LEGACY, DO NOT USE, NO DELETION.
+`scripts/production-guards.ts` pins the live database, bans the legacy ref from runtime source and
+config, limits the tracked `.env` to an allowlist of public frontend settings and scans tracked files
+for server secrets. It runs in every build, in the tests and with `bun run guard`.
+See `docs/production-source-of-truth.md` for the full rules and the release checklist.
+
 ## 1. Data isolation model — workspace-per-user
 
 Every founder gets exactly **one workspace**, auto-created on signup. All operational data (revenue, partners, leads, etc.) is scoped to `workspace_id`.

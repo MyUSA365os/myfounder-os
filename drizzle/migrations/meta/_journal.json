@@ -29,6 +29,13 @@
       "when": 1797291226973,
       "tag": "0003_command_center_revoke_signed_out_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797294468267,
+      "tag": "0004_release_gates",
+      "breakpoints": true
     }
   ]
 }

@@ -3,9 +3,7 @@ import {
   AlertTriangle,
   Bot,
   CalendarClock,
-  ExternalLink,
   FolderKanban,
-  Pencil,
   Plus,
   RefreshCw,
   ShieldAlert,
@@ -26,6 +24,7 @@ import {
   type CommandItem,
   type CommandRecordKind,
   type CommandTemplate,
+  type ReleaseGate,
   type Roadblock,
 } from "@/hooks/useCommandCenter";
 import {
@@ -49,15 +48,27 @@ import {
   type HealthLevel,
   type Ranked,
 } from "@/lib/command-center";
+import {
+  applyGateHealth,
+  buildGateAttention,
+  countGates,
+  gatesBlockingItem,
+  validateGate,
+} from "@/lib/release-gates";
 import { cn } from "@/lib/utils";
+import { EditButton, Empty, Fact, OutLink, RankedRow } from "./parts";
+import { GateAttentionList, ReleaseGatesView } from "./release-gates";
 import {
   RecordDialog,
   fromFormValues,
   selectClass,
   toFormValues,
+  type FieldDef,
   type FormValues,
 } from "./record-dialog";
 import {
+  gateDefaults,
+  gateFields,
   itemDefaults,
   itemFields,
   projectDefaults,
@@ -68,7 +79,7 @@ import {
 
 type DialogState = {
   kind: CommandRecordKind;
-  record?: BusinessProject | CommandItem | Roadblock;
+  record?: BusinessProject | CommandItem | Roadblock | ReleaseGate;
   draft?: FormValues;
   notice?: string;
 };
@@ -81,6 +92,27 @@ const HEALTH: Record<
   on_track: { text: "On track", tone: "accent" },
   needs_attention: { text: "Needs attention", tone: "warning" },
   at_risk: { text: "At risk", tone: "destructive" },
+};
+const GATE_BLOCKED_MESSAGE =
+  "A linked release gate is not cleared. Open Release Gates and clear it (approved and current, or waived) before marking this verified live or revenue producing.";
+const DIALOG_COPY: Record<CommandRecordKind, { name: string; description: string }> = {
+  project: {
+    name: "project",
+    description: "A business or client with its own context, owner and revenue.",
+  },
+  item: {
+    name: "command record",
+    description: "An offer, prospect, campaign, follow-up or other unit of work.",
+  },
+  roadblock: {
+    name: "roadblock",
+    description: "Something stopping work, with its permanent fix and who must decide.",
+  },
+  gate: {
+    name: "release gate",
+    description:
+      "A legal, compliance or policy check that must be cleared before linked work is verified live. AI prepares; the required authority decides.",
+  },
 };
 const SEVERITY_BADGE: Record<string, string> = {
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
@@ -95,21 +127,35 @@ export function CommandCenter() {
   const { query, save, addStandardTemplates } = useCommandCenter(workspace.data?.id, user?.id);
   const [projectFilter, setProjectFilter] = useState("all");
   const [dialog, setDialog] = useState<DialogState | null>(null);
+  const [gateNotice, setGateNotice] = useState<string | null>(null);
   const today = new Date().toLocaleDateString("en-CA");
 
   const projects = query.data?.projects ?? [];
   const projectId = projects.some((p) => p.id === projectFilter) ? projectFilter : null;
   const view = useMemo(() => {
-    const data = query.data ?? { projects: [], items: [], roadblocks: [], templates: [] };
+    const data = query.data ?? {
+      projects: [],
+      items: [],
+      roadblocks: [],
+      templates: [],
+      gates: [],
+    };
     const scopedProjects = projectId
       ? data.projects.filter((p) => p.id === projectId)
       : data.projects;
     const items = filterByProject(data.items, projectId);
     const roadblocks = filterByProject(data.roadblocks, projectId);
+    const gates = filterByProject(data.gates, projectId);
+    const summary = summarize(scopedProjects, items, roadblocks, today);
+    const gateCounts = countGates(gates, today);
     return {
       items,
       roadblocks,
-      summary: summarize(scopedProjects, items, roadblocks, today),
+      gates,
+      gateCounts,
+      gateAttention: buildGateAttention(gates, today),
+      healthLevel: applyGateHealth(summary.health.level, gateCounts),
+      summary,
       daily: buildDailyExecution(items, roadblocks, today),
       comparison: compareProjects(data.projects, data.items, data.roadblocks),
     };
@@ -121,7 +167,31 @@ export function CommandCenter() {
     setDialog({ kind, ...extra });
   const newDraft = (): FormValues => (projectId ? { project_id: projectId } : {});
 
+  const allGates = query.data?.gates ?? [];
+  const allItems = query.data?.items ?? [];
+  const fieldsFor = (kind: CommandRecordKind): FieldDef[] =>
+    kind === "project"
+      ? projectFields
+      : kind === "item"
+        ? itemFields(projects)
+        : kind === "roadblock"
+          ? roadblockFields(projects)
+          : gateFields(projects, allItems);
+  const defaultsFor = (kind: CommandRecordKind): FormValues =>
+    kind === "project"
+      ? projectDefaults
+      : kind === "item"
+        ? itemDefaults
+        : kind === "roadblock"
+          ? roadblockDefaults
+          : gateDefaults;
+
   function changeStatus(item: CommandItem, status: string) {
+    setGateNotice(null);
+    if (requiresEvidence(status) && gatesBlockingItem(item.id, allGates, today).length > 0) {
+      setGateNotice(`${item.title}: ${GATE_BLOCKED_MESSAGE}`);
+      return;
+    }
     if (requiresEvidence(status) && !hasEvidence(item.verification_note)) {
       open("item", {
         record: { ...item, status },
@@ -138,13 +208,7 @@ export function CommandCenter() {
   }
 
   async function submit(state: DialogState, values: FormValues): Promise<string | null> {
-    const fields =
-      state.kind === "project"
-        ? projectFields
-        : state.kind === "item"
-          ? itemFields(projects)
-          : roadblockFields(projects);
-    const parsed = fromFormValues(fields, values);
+    const parsed = fromFormValues(fieldsFor(state.kind), values);
     if (!parsed.ok) return parsed.error;
     const data = parsed.data;
     if ("priority" in data) data["priority"] = Number(data["priority"]) || 3;
@@ -154,7 +218,20 @@ export function CommandCenter() {
         projects.map((p) => p.slug),
       );
     }
+    if (state.kind === "gate") {
+      const problem = validateGate(data as Parameters<typeof validateGate>[0]);
+      if (problem) return problem;
+    }
     if (state.kind === "item") {
+      const stored = state.record ? allItems.find((i) => i.id === state.record?.id) : undefined;
+      if (
+        stored &&
+        requiresEvidence(String(data["status"])) &&
+        stored.status !== data["status"] &&
+        gatesBlockingItem(stored.id, allGates, today).length > 0
+      ) {
+        return GATE_BLOCKED_MESSAGE;
+      }
       if (Number(data["probability_pct"]) > 100) return "Probability must be between 0 and 100.";
       if (requiresEvidence(String(data["status"]))) {
         if (!hasEvidence(data["verification_note"] as string | null)) {
@@ -245,6 +322,14 @@ export function CommandCenter() {
           </Button>
           <Button
             size="sm"
+            variant="outline"
+            disabled={loading || failed}
+            onClick={() => open("gate", { draft: newDraft() })}
+          >
+            <Plus className="mr-1.5 h-4 w-4" /> Release gate
+          </Button>
+          <Button
+            size="sm"
             disabled={loading || failed}
             onClick={() => open("item", { draft: newDraft() })}
           >
@@ -298,11 +383,25 @@ export function CommandCenter() {
             />
             <StatCard
               label="Operating health"
-              value={HEALTH[view.summary.health.level].text}
-              tone={HEALTH[view.summary.health.level].tone}
-              hint={`${view.summary.health.overdue} overdue · ${view.summary.health.blocked} blocked · ${view.summary.health.openRoadblocks} open roadblocks`}
+              value={HEALTH[view.healthLevel].text}
+              tone={HEALTH[view.healthLevel].tone}
+              hint={`${view.summary.health.overdue} overdue · ${view.summary.health.blocked} blocked · ${view.summary.health.openRoadblocks} open roadblocks · ${
+                view.gateCounts.expired +
+                view.gateCounts.rejected +
+                view.gateCounts.authorityRequired +
+                view.gateCounts.assessing +
+                view.gateCounts.upcomingReview
+              } release gates need action`}
             />
           </div>
+          {gateNotice && (
+            <p
+              role="alert"
+              className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-foreground"
+            >
+              {gateNotice}
+            </p>
+          )}
           {save.isError && !dialog && (
             <p role="alert" className="text-sm text-destructive">
               {save.error.message}
@@ -316,6 +415,7 @@ export function CommandCenter() {
                 <TabsTrigger value="pipeline">Pipeline</TabsTrigger>
                 <TabsTrigger value="projects">Projects</TabsTrigger>
                 <TabsTrigger value="roadblocks">Roadblocks</TabsTrigger>
+                <TabsTrigger value="gates">Release Gates</TabsTrigger>
                 <TabsTrigger value="templates">Templates</TabsTrigger>
               </TabsList>
             </div>
@@ -362,6 +462,11 @@ export function CommandCenter() {
                   </ul>
                 )}
               </Section>
+              <GateAttentionList
+                rows={view.gateAttention}
+                projectName={projectName}
+                onOpen={(record) => open("gate", { record })}
+              />
               <DailyList
                 title="AI-ready work"
                 description="Approved or ready, with an AI agent assigned and no approval pending."
@@ -579,6 +684,17 @@ export function CommandCenter() {
               )}
             </TabsContent>
 
+            <TabsContent value="gates" className="mt-4">
+              <ReleaseGatesView
+                gates={view.gates}
+                today={today}
+                projectName={projectName}
+                itemTitle={(id) => allItems.find((i) => i.id === id)?.title ?? null}
+                onAdd={(draft) => open("gate", { draft: { ...newDraft(), ...draft } })}
+                onEdit={(record) => open("gate", { record })}
+              />
+            </TabsContent>
+
             <TabsContent value="templates" className="mt-4">
               <TemplatesView
                 templates={query.data?.templates ?? []}
@@ -600,39 +716,14 @@ export function CommandCenter() {
       {dialog && (
         <RecordDialog
           key={`${dialog.kind}:${dialog.record?.id ?? "new"}`}
-          title={`${dialog.record ? "Update" : "Add"} ${
-            dialog.kind === "item" ? "command record" : dialog.kind
-          }`}
-          description={
-            dialog.kind === "project"
-              ? "A business or client with its own context, owner and revenue."
-              : dialog.kind === "item"
-                ? "An offer, prospect, campaign, follow-up or other unit of work."
-                : "Something stopping work, with its permanent fix and who must decide."
-          }
+          title={`${dialog.record ? "Update" : "Add"} ${DIALOG_COPY[dialog.kind].name}`}
+          description={DIALOG_COPY[dialog.kind].description}
           {...(dialog.notice ? { notice: dialog.notice } : {})}
-          fields={
-            dialog.kind === "project"
-              ? projectFields
-              : dialog.kind === "item"
-                ? itemFields(projects)
-                : roadblockFields(projects)
-          }
+          fields={fieldsFor(dialog.kind)}
           initial={toFormValues(
-            dialog.kind === "project"
-              ? projectFields
-              : dialog.kind === "item"
-                ? itemFields(projects)
-                : roadblockFields(projects),
+            fieldsFor(dialog.kind),
             (dialog.record as Record<string, unknown> | undefined) ?? null,
-            {
-              ...(dialog.kind === "project"
-                ? projectDefaults
-                : dialog.kind === "item"
-                  ? itemDefaults
-                  : roadblockDefaults),
-              ...dialog.draft,
-            },
+            { ...defaultsFor(dialog.kind), ...dialog.draft },
           )}
           saving={save.isPending}
           onClose={() => setDialog(null)}
@@ -640,31 +731,6 @@ export function CommandCenter() {
         />
       )}
     </main>
-  );
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-6 text-center text-sm text-muted-foreground">{children}</p>;
-}
-
-function EditButton({ name, onClick }: { name: string; onClick: () => void }) {
-  return (
-    <Button size="sm" variant="ghost" onClick={onClick} aria-label={`Edit ${name}`}>
-      <Pencil className="h-4 w-4" />
-    </Button>
-  );
-}
-
-function OutLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline underline-offset-4"
-    >
-      {children} <ExternalLink className="h-3 w-3" />
-    </a>
   );
 }
 
@@ -676,54 +742,6 @@ function Metric({ term, value, warn }: { term: string; value: string; warn?: boo
         {value}
       </dd>
     </div>
-  );
-}
-
-function Fact({
-  term,
-  value,
-  children,
-}: {
-  term: string;
-  value: string | null;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="rounded-lg border border-border bg-muted/30 p-3">
-      <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-        {term}
-      </dt>
-      <dd className="mt-1 whitespace-pre-line text-sm text-foreground">
-        {value?.trim() ? value : <span className="text-muted-foreground">Not recorded</span>}
-        {children && <div className="mt-1">{children}</div>}
-      </dd>
-    </div>
-  );
-}
-
-function RankedRow({
-  title,
-  meta,
-  recommendation,
-  onOpen,
-}: {
-  title: string;
-  meta: string;
-  recommendation: string;
-  onOpen: () => void;
-}) {
-  return (
-    <li className="flex items-start gap-3 py-3">
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-foreground">{title}</p>
-        <p className="text-xs text-muted-foreground">{meta}</p>
-        <p className="mt-1 text-sm text-foreground">
-          <span className="text-muted-foreground">Recommended: </span>
-          {recommendation}
-        </p>
-      </div>
-      <EditButton name={title} onClick={onOpen} />
-    </li>
   );
 }
 

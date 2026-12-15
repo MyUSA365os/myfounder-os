@@ -13,6 +13,16 @@ Operating rules shown in the Command Center: AI-first execution, minimal babysit
 
 ---
 
+## Release gates and production guards
+
+- **Release Gates** (in the Revenue Command Center) hold work with legal, compliance, contract,
+  privacy, security, financial or platform policy sensitivity. A linked command record cannot become
+  verified live or revenue producing until its gates are approved and current, or waived, with evidence.
+  AI prepares; the required authority decides. Ordinary work needs no gate.
+- **Production guards** keep the app on the one live database and keep secrets out of the repository.
+  Run `bun run guard` and `bun test`. Rules and the release checklist:
+  [`docs/production-source-of-truth.md`](docs/production-source-of-truth.md).
+
 ## Quick start
 
 ```bash
