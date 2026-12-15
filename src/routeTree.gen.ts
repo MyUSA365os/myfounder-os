@@ -9,73 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RevenueRouteImport } from './routes/revenue'
-import { Route as PartnersRouteImport } from './routes/partners'
-import { Route as OutreachRouteImport } from './routes/outreach'
-import { Route as MediaPrRouteImport } from './routes/media-pr'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LocalGrowthRouteImport } from './routes/local-growth'
-import { Route as InboundRouteImport } from './routes/inbound'
-import { Route as EmailConnectionsRouteImport } from './routes/email-connections'
-import { Route as ContentRouteImport } from './routes/content'
-import { Route as ComplianceRouteImport } from './routes/compliance'
-import { Route as CommandCenterRouteImport } from './routes/command-center'
-import { Route as AgentWorkspaceRouteImport } from './routes/agent-workspace'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentWorkspaceRouteImport } from './routes/agent-workspace'
+import { Route as CommandCenterRouteImport } from './routes/command-center'
+import { Route as ComplianceRouteImport } from './routes/compliance'
+import { Route as ContentRouteImport } from './routes/content'
+import { Route as EmailConnectionsRouteImport } from './routes/email-connections'
+import { Route as InboundRouteImport } from './routes/inbound'
+import { Route as LocalGrowthRouteImport } from './routes/local-growth'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MediaPrRouteImport } from './routes/media-pr'
+import { Route as OutreachRouteImport } from './routes/outreach'
+import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as RevenueRouteImport } from './routes/revenue'
 
-const RevenueRoute = RevenueRouteImport.update({
-  id: '/revenue',
-  path: '/revenue',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartnersRoute = PartnersRouteImport.update({
-  id: '/partners',
-  path: '/partners',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OutreachRoute = OutreachRouteImport.update({
-  id: '/outreach',
-  path: '/outreach',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MediaPrRoute = MediaPrRouteImport.update({
-  id: '/media-pr',
-  path: '/media-pr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocalGrowthRoute = LocalGrowthRouteImport.update({
-  id: '/local-growth',
-  path: '/local-growth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InboundRoute = InboundRouteImport.update({
-  id: '/inbound',
-  path: '/inbound',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmailConnectionsRoute = EmailConnectionsRouteImport.update({
-  id: '/email-connections',
-  path: '/email-connections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContentRoute = ContentRouteImport.update({
-  id: '/content',
-  path: '/content',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComplianceRoute = ComplianceRouteImport.update({
-  id: '/compliance',
-  path: '/compliance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommandCenterRoute = CommandCenterRouteImport.update({
-  id: '/command-center',
-  path: '/command-center',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgentWorkspaceRoute = AgentWorkspaceRouteImport.update({
@@ -83,9 +33,59 @@ const AgentWorkspaceRoute = AgentWorkspaceRouteImport.update({
   path: '/agent-workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CommandCenterRoute = CommandCenterRouteImport.update({
+  id: '/command-center',
+  path: '/command-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplianceRoute = ComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentRoute = ContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmailConnectionsRoute = EmailConnectionsRouteImport.update({
+  id: '/email-connections',
+  path: '/email-connections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InboundRoute = InboundRouteImport.update({
+  id: '/inbound',
+  path: '/inbound',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalGrowthRoute = LocalGrowthRouteImport.update({
+  id: '/local-growth',
+  path: '/local-growth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaPrRoute = MediaPrRouteImport.update({
+  id: '/media-pr',
+  path: '/media-pr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutreachRoute = OutreachRouteImport.update({
+  id: '/outreach',
+  path: '/outreach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevenueRoute = RevenueRouteImport.update({
+  id: '/revenue',
+  path: '/revenue',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -201,81 +201,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/revenue': {
-      id: '/revenue'
-      path: '/revenue'
-      fullPath: '/revenue'
-      preLoaderRoute: typeof RevenueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/partners': {
-      id: '/partners'
-      path: '/partners'
-      fullPath: '/partners'
-      preLoaderRoute: typeof PartnersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/outreach': {
-      id: '/outreach'
-      path: '/outreach'
-      fullPath: '/outreach'
-      preLoaderRoute: typeof OutreachRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/media-pr': {
-      id: '/media-pr'
-      path: '/media-pr'
-      fullPath: '/media-pr'
-      preLoaderRoute: typeof MediaPrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/local-growth': {
-      id: '/local-growth'
-      path: '/local-growth'
-      fullPath: '/local-growth'
-      preLoaderRoute: typeof LocalGrowthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inbound': {
-      id: '/inbound'
-      path: '/inbound'
-      fullPath: '/inbound'
-      preLoaderRoute: typeof InboundRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/email-connections': {
-      id: '/email-connections'
-      path: '/email-connections'
-      fullPath: '/email-connections'
-      preLoaderRoute: typeof EmailConnectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/content': {
-      id: '/content'
-      path: '/content'
-      fullPath: '/content'
-      preLoaderRoute: typeof ContentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/compliance': {
-      id: '/compliance'
-      path: '/compliance'
-      fullPath: '/compliance'
-      preLoaderRoute: typeof ComplianceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/command-center': {
-      id: '/command-center'
-      path: '/command-center'
-      fullPath: '/command-center'
-      preLoaderRoute: typeof CommandCenterRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agent-workspace': {
@@ -285,11 +215,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentWorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/command-center': {
+      id: '/command-center'
+      path: '/command-center'
+      fullPath: '/command-center'
+      preLoaderRoute: typeof CommandCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compliance': {
+      id: '/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof ComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/content': {
+      id: '/content'
+      path: '/content'
+      fullPath: '/content'
+      preLoaderRoute: typeof ContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/email-connections': {
+      id: '/email-connections'
+      path: '/email-connections'
+      fullPath: '/email-connections'
+      preLoaderRoute: typeof EmailConnectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inbound': {
+      id: '/inbound'
+      path: '/inbound'
+      fullPath: '/inbound'
+      preLoaderRoute: typeof InboundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/local-growth': {
+      id: '/local-growth'
+      path: '/local-growth'
+      fullPath: '/local-growth'
+      preLoaderRoute: typeof LocalGrowthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media-pr': {
+      id: '/media-pr'
+      path: '/media-pr'
+      fullPath: '/media-pr'
+      preLoaderRoute: typeof MediaPrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/outreach': {
+      id: '/outreach'
+      path: '/outreach'
+      fullPath: '/outreach'
+      preLoaderRoute: typeof OutreachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revenue': {
+      id: '/revenue'
+      path: '/revenue'
+      fullPath: '/revenue'
+      preLoaderRoute: typeof RevenueRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

@@ -80,18 +80,21 @@ CREATE POLICY "<table>_workspace" ON public.<table>
   WITH CHECK (workspace_id = public.my_workspace_id());
 ```
 
-The helper function `public.my_workspace_id()` is marked `STABLE` + `SECURITY DEFINER`. **It runs once per query, not once per row** — critical for performance. Without `STABLE`, Postgres would re-execute it for every row checked, turning every list query into N+1.
+The helper function `public.my_workspace_id()` is `STABLE` and `SECURITY INVOKER` with an empty `search_path`. It needs no elevated rights: each owner can already read their own `workspaces` row, so it runs as the caller. Signed-out visitors cannot call it. Newer tables use `private.current_workspace_id()`, which is not reachable through the Data API.
 
 ```sql
 CREATE OR REPLACE FUNCTION public.my_workspace_id()
-RETURNS UUID
+RETURNS uuid
 LANGUAGE sql
 STABLE
-SECURITY DEFINER
+SECURITY INVOKER
+SET search_path = ''
 AS $$
-  SELECT id FROM public.workspaces WHERE owner_id = auth.uid() LIMIT 1;
+  SELECT w.id FROM public.workspaces w WHERE w.owner_id = (SELECT auth.uid()) ORDER BY w.created_at LIMIT 1;
 $$;
 ```
+
+**Functions with elevated rights** (migration `drizzle/migrations/0005_harden_security_definer_and_pr_reviews.sql`): no `SECURITY DEFINER` function in `public` may be executable by signed-out or signed-in callers. `public.signup_allowed()` reads `auth.users`, so it stays `SECURITY DEFINER` with an empty `search_path` and is executable by the server role only; the sign-in page asks through the server function `getSignupStatus`, which answers "closed" on any failure. `media_pr_reviews` is readable by the signed-in owner for their own workspace only; creating and approving reviews stays in the founder-authorized server function.
 
 **Hot-path indexes** (migration 005):
 - `idx_workspaces_owner` on `workspaces(owner_id)` — fires on every RLS check

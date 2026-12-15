@@ -17,3 +17,5 @@
 - Release gates block verified live and revenue producing in a database trigger and constraints, only for gates linked to that command record, so ordinary work is never held and no client can bypass a gate; AI output on a gate is preparation, never the deciding authority.
 - The live database, the legacy ref ban and the public-settings allowlist are pinned in scripts/production-guards.ts, which runs in every build, in the tests and via `bun run guard`; change the pinned values only together with docs/production-source-of-truth.md.
 - Tests use the `bun test` runner (existing files use node:test, newer ones the vitest-compatible API); do not add another test runner.
+- No SECURITY DEFINER function in the exposed schema is executable by signed-out or signed-in callers: helpers that only need the caller's own rows run as invoker with an empty search_path, and checks that must read auth data are server-role only behind a fail-closed server function.
+- Media & PR reviews are owner-readable for their own workspace by policy, while creating and approving stay in the founder-authorized server function, so the approval flow cannot be bypassed from the browser.

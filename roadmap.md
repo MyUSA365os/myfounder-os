@@ -1,3 +1,8 @@
+# Database security findings
+- [x] Clear the four database security findings (workspace helper, sign-up check, Media & PR reviews) with one idempotent migration; linter reports no security issues.
+- [x] Move the sign-up check behind a fail-closed server function; invite-only sign-in unchanged.
+- Not published: the live sign-in page already shows invite-only because the old direct check is now refused.
+
 # Permanent release gates and production guards
 - [x] Add workspace-private release gates with database enforcement on verified live and revenue producing.
 - [x] Add the Release Gates view, quick starts, Daily Execution and Operating Health signals.
