@@ -1,6 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { useAuth } from "@/hooks/useAuth";
+import { getSignupStatus } from "@/lib/signup-status.functions";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +27,7 @@ function LoginPage() {
   const { signInWithEmail, session, isLoading, isRecovering, finishRecovery } = useAuth();
   const [mode, setMode] = useState<"signin" | "signup" | "recover">("signin");
   const [signupAllowed, setSignupAllowed] = useState(false);
+  const checkSignup = useServerFn(getSignupStatus);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -33,13 +36,17 @@ function LoginPage() {
 
   useEffect(() => {
     let active = true;
-    supabase.rpc("signup_allowed").then(({ data }) => {
-      if (active) setSignupAllowed(data === true);
-    });
+    checkSignup()
+      .then((status) => {
+        if (active) setSignupAllowed(status.allowed === true);
+      })
+      .catch(() => {
+        if (active) setSignupAllowed(false);
+      });
     return () => {
       active = false;
     };
-  }, []);
+  }, [checkSignup]);
 
   if (mode === "recover" || fromRecoveryLink || isRecovering) {
     return (

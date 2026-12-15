@@ -36,6 +36,13 @@
       "when": 1797294468267,
       "tag": "0004_release_gates",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797295372626,
+      "tag": "0005_harden_security_definer_and_pr_reviews",
+      "breakpoints": true
     }
   ]
 }
